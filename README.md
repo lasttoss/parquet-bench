@@ -372,3 +372,10 @@ results/             summary.txt kept; raw csv is gitignored and regenerated
 ```
 
 MIT.
+
+## Firebase Analytics -> ClickHouse
+
+`sql/clickhouse/firebase_events.sql` + `scripts/firebase_sync.py` move a GA4/Firebase
+BigQuery export into ClickHouse with at-least-once inserts and ReplacingMergeTree dedupe.
+The freshness limits Google actually promises (and why a file export is the wrong tool
+here) are in [docs/FIREBASE-TO-CLICKHOUSE.md](docs/FIREBASE-TO-CLICKHOUSE.md).
