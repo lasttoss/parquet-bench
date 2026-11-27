@@ -1,3 +1,7 @@
+.PHONY: verify
+verify:            ## preflight + test gate (chạy trước khi báo done)
+	@bash scripts/verify.sh
+
 .PHONY: up down data data200 schema bench clean fb-schema fb-self-test
 up:      ; docker compose up -d clickhouse
 down:    ; docker compose down
